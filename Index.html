@@ -1,1 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWorld V1.3</title>
 
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b1220;
+  color:white;
+}
+
+header{
+  background:#111827;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+}
+
+#clock{
+  position:absolute;
+  right:15px;
+  top:15px;
+}
+
+.page{
+  display:none;
+  padding:20px;
+}
+
+.active{
+  display:block;
+}
+
+button{
+  padding:12px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  🌍 AWorld V1.3
+  <span id="clock"></span>
+</header>
+
+<div id="home" class="page active">
+  <h2>🏠 Startseite</h2>
+
+  <div class="menu">
+    <button onclick="openPage('games')">🎮 Games</button>
+    <button onclick="openPage('lernen')">📚 Lernen</button>
+    <button onclick="openPage('tools')">🛠 Tools</button>
+    <button onclick="openPage('profil')">🏆 Profil</button>
+  </div>
+</div>
+
+<div id="games" class="page">
+  <button onclick="openPage('home')">⬅️ Home</button>
+
+  <h2>🎮 Games</h2>
+
+  <button onclick="dice()">🎲 Würfel</button>
+  <button onclick="coin()">🪙 Münzwurf</button>
+  <button onclick="rps()">✂️ Schere Stein Papier</button>
+
+  <div id="gameOutput"></div>
+</div>
+
+<div id="lernen" class="page">
+  <button onclick="openPage('home')">⬅️ Home</button>
+
+  <h2>📚 Lernen</h2>
+
+  <button onclick="quiz()">🧠 Quiz</button>
+
+  <div id="learnOutput"></div>
+</div>
+
+<div id="tools" class="page">
+  <button onclick="openPage('home')">⬅️ Home</button>
+
+  <h2>🛠 Tools</h2>
+
+  <button onclick="showTime()">⏰ Uhrzeit</button>
+
+  <div id="toolOutput"></div>
+</div>
+
+<div id="profil" class="page">
+  <button onclick="openPage('home')">⬅️ Home</button>
+
+  <h2>🏆 Profil</h2>
+
+  <div id="profileOutput"></div>
+
+  <button onclick="level()">Level anzeigen</button>
+</div>
+
+<script>
+
+let xp = parseInt(localStorage.getItem("xp") || 0);
+
+function openPage(id){
+
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+
+ document.getElementById(id)
+ .classList.add("active");
+}
+
+setInterval(()=>{
+ document.getElementById("clock")
+ .innerHTML =
+ new Date().toLocaleTimeString();
+},1000);
+
+function addXP(n){
+ xp += n;
+ localStorage.setItem("xp",xp);
+}
+
+function dice(){
+
+ addXP(5);
+
+ let zahl =
+ Math.floor(Math.random()*6)+1;
+
+ document.getElementById("gameOutput")
+ .innerHTML =
+ "<h2>🎲 "+zahl+"</h2>";
+}
+
+function coin(){
+
+ addXP(3);
+
+ let s =
+ Math.random()<0.5 ?
+ "🪙 Kopf" :
+ "🪙 Zahl";
+
+ document.getElementById("gameOutput")
+ .innerHTML =
+ "<h2>"+s+"</h2>";
+}
+
+function rps(){
+
+ addXP(5);
+
+ const a=[
+ "🪨 Stein",
+ "📄 Papier",
+ "✂️ Schere"
+ ];
+
+ document.getElementById("gameOutput")
+ .innerHTML =
+ "<h2>"+
+ a[Math.floor(Math.random()*3)]
+ +"</h2>";
+}
+
+function quiz(){
+
+ addXP(5);
+
+ const q=[
+ "Wie viele Kontinente gibt es?",
+ "Hauptstadt von Frankreich?",
+ "Größter Ozean?"
+ ];
+
+ document.getElementById("learnOutput")
+ .innerHTML =
+ "<h2>"+
+ q[Math.floor(Math.random()*q.length)]
+ +"</h2>";
+}
+
+function showTime(){
+
+ document.getElementById("toolOutput")
+ .innerHTML =
+ new Date().toLocaleString();
+}
+
+function level(){
+
+ document.getElementById("profileOutput")
+ .innerHTML =
+ "XP: "+xp+
+ "<br>Level: "+
+ Math.floor(xp/50+1);
+}
+
+</script>
+
+</body>
+</html>
